@@ -1,10 +1,11 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 const notes =
-  'The Bitcoin Knots dependency no longer reports "Incorrect version" against a ' +
-  "correctly configured BLAKE2b node. The accepted range now names the node's " +
-  'knots flavor, starting at 29.4.1:7, the same floor DATUM Gateway and Mempool ' +
-  'Guide use. Nothing else changes, and an existing index is kept.'
+  'Rebuilt on the current StartOS packaging SDK (start-sdk 4.1.0, requires StartOS ' +
+  '0.4.2 or newer). Shulcrum itself is unchanged and the existing index is kept. ' +
+  'The new SDK clears the security advisories in the packaging toolchain and fixes a ' +
+  'slow memory growth in health checks. Installs from before 2.1.2:3 lose the unused ' +
+  'loopback admin line from their config, which fresh installs never had.'
 
 export const current = VersionInfo.of({
   // Marks this as a flavor of `fulcrum` rather than a replacement for it. Upstream is Fulcrum
@@ -16,7 +17,7 @@ export const current = VersionInfo.of({
   // The revision after the flavor is ours, not upstream's. It moves whenever this package changes
   // while Fulcrum does not, which is what stops a changed package reaching an installed instance
   // under a version string that already means something else.
-  version: '#blake:2.1.2:6',
+  version: '#blake:2.1.2:7',
   releaseNotes: { en_US: notes },
   migrations: {
     up: async ({ effects }) => {},

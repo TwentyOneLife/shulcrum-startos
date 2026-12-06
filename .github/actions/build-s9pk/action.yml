@@ -26,7 +26,7 @@ runs:
       shell: bash
       env:
         GH_TOKEN: ${{ github.token }}
-        START_CLI_VERSION: '2.0.0'
+        START_CLI_VERSION: '2.8.0'
       run: |
         gh release download "start-cli/v${START_CLI_VERSION}" -R Start9Labs/start-os \
           -p start-cli_x86_64-linux -p signatures.tar.gz -D /tmp/sc
@@ -35,10 +35,12 @@ runs:
     - name: Verify start-cli by checksum and signature
       shell: bash
       env:
-        START_CLI_SHA256: '830c3b25833fed7cfb16b377172125e35aa75a27a356862776358bd21293023d'
-        # The signers, pinned by full fingerprint.
+        START_CLI_SHA256: '05a9a1c00207fb83c5d36eeb801655d5e02272a5a01c34d3588982c39fbca689'
+        # The signers, pinned by full fingerprint. As of start-cli 2.8.0 the second signer is DRBONEZ
+        # (a Start9 developer key, on the keyserver with a start9.com identity and on the signer's
+        # GitHub account), in place of the earlier MattDHill key. See TOOLCHAIN.md.
         START9_FPR: '5456DBFF1B9DF905041FA7765259ADFC2D63C217'
-        MATTHILL_FPR: 'A969C8EBA8B13613D2568A85EE395832E45A6664'
+        DRBONEZ_FPR: 'B416C0E67B9DF3F1718480AE7CFFDA41CA66056A'
       run: |
         set -euo pipefail
         echo "${START_CLI_SHA256}  /tmp/sc/start-cli_x86_64-linux" | sha256sum --check --strict
@@ -47,12 +49,12 @@ runs:
         # signers' public keys beside the signatures they validate, so verifying with a key taken
         # from it proves the archive is internally consistent and nothing more.
         export GNUPGHOME=$(mktemp -d); chmod 700 "$GNUPGHOME"
-        for fpr in "$START9_FPR" "$MATTHILL_FPR"; do
+        for fpr in "$START9_FPR" "$DRBONEZ_FPR"; do
           curl -fsSL "https://keys.openpgp.org/vks/v1/by-fingerprint/$fpr" | gpg --batch --quiet --import
         done
 
         # Both signers, not either. One compromised signer should not be enough.
-        for s in start9 MattDHill; do
+        for s in start9 dr-bonez; do
           gpg --batch --verify "/tmp/sc/start-cli_x86_64-linux.$s.asc" /tmp/sc/start-cli_x86_64-linux
         done
 
@@ -124,7 +126,8 @@ runs:
           ( cd "$ws" && start-cli s9pk init-workspace >/dev/null 2>&1 )
           # It also clones a large reference monorepo this build has no use for. Removed so it cannot
           # be mistaken for an input to the package.
-          rm -rf "$ws/start-technologies" "$ws/AGENTS.md" "$ws/AGENTS.local.md" "$ws/CLAUDE.md"
+          rm -rf "$ws/start-technologies" "$ws/AGENTS.md" "$ws/AGENTS.local.md" "$ws/CLAUDE.md" \
+            "$ws/.agents" "$ws/.claude"
           test -s "$ws/.startos/build.key.pem"
         else
           echo "S9PK_BUILD_KEY is empty and this is not a Dependabot run." >&2

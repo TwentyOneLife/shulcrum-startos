@@ -45,9 +45,10 @@ export const shape = z.object({
    * and the Mempool Guide path with nothing to reach. Container-internal, not host-exposed.
    *
    * There is no `admin`. Nothing reads it, and an unauthenticated control socket nobody uses is only
-   * a liability. Leaving it out of this shape keeps it out of a fresh install only: the SDK validates
-   * file models loosely, so a merge keeps keys the shape does not name, and an install from before
-   * `:3` keeps its loopback `admin` line.
+   * a liability. Up to start-sdk 2.0.9 the SDK validated file models loosely, so an install from
+   * before `:3` kept its loopback `admin` line. From start-sdk 3.0 this shape is strict (`z.object`,
+   * on purpose: it also keeps `rpcuser`/`rpcpassword` out, see `rpccookie`), so the first write
+   * drops that line and the old installs match fresh ones.
    */
   tcp: z.string().catch(`0.0.0.0:${port}`),
 

@@ -1,5 +1,5 @@
 import { setupManifest } from '@start9labs/start-sdk'
-import { long, nodeDescription, short } from './i18n'
+import { long, short } from './i18n'
 
 export const manifest = setupManifest({
   /**
@@ -43,33 +43,6 @@ export const manifest = setupManifest({
         },
       },
       arch: ['x86_64', 'aarch64'],
-    },
-  },
-  /**
-   * One node, required, not a picklist.
-   *
-   * `bitcoind` is the id a BLAKE2b build takes when it is sideloaded over the official package,
-   * which is what our target node runs and what this package is built to index.
-   *
-   * An earlier version required `knots-blake2b` instead, reasoning that a single fixed dependency
-   * stops the package being repointed at an 80-byte chain and invalidating its own index, since
-   * `extended_headers` cannot be changed once the database exists. That reasoning does not hold: a
-   * dependency id is not evidence of a chain, and the two chains share every block up to 961639, so
-   * nothing declared here can tell them apart. The chain is checked where it can actually be
-   * checked, against the node itself, before the irreversible database is created. See main.ts.
-   */
-  dependencies: {
-    bitcoind: {
-      description: nodeDescription,
-      optional: false,
-      metadata: {
-        title: 'Bitcoin Knots',
-        // Pinned to a commit, not to `refs/heads/30.x` as the template has it. `start-cli` fetches
-        // this at pack time and embeds the result in the .s9pk, so a branch ref means a build that
-        // reaches the network for an unpinned resource and can embed different bytes tomorrow than
-        // it did today. Verified identical to what the branch serves at the time of pinning.
-        icon: 'https://raw.githubusercontent.com/Start9Labs/bitcoin-core-startos/a7c9962d26cdccfee02e6bc670732ff7feb5bcc6/dep-icon.svg',
-      },
     },
   },
 })
