@@ -32,8 +32,8 @@ jobs:
         run: npm ci
 
       - name: Formatting
-        # prettier was a dependency that nothing enforced: `npm run prettier` writes, and no check
-        # read. Formatting drift is trivial on its own and makes every later diff noisier than the
+        # Checked here rather than left to the build: since start-sdk 3.1 `make` formats startos/ in
+        # place, so the build would fix drift silently instead of failing on it. Formatting drift is trivial on its own and makes every later diff noisier than the
         # change it carries.
         run: npx prettier --check startos test
 

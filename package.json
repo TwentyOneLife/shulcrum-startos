@@ -1,28 +1,14 @@
 {
   "name": "shulcrum-startos",
   "scripts": {
-    "build": "rm -rf ./javascript && ncc build startos/index.ts -o ./javascript",
-    "prettier": "prettier --write startos test",
-    "check": "tsc --noEmit",
     "test": "node --experimental-strip-types --no-warnings --test test/*.test.ts"
   },
   "dependencies": {
-    "@start9labs/start-sdk": "2.0.9",
-    "bitcoin-core-startos": "github:Start9Labs/bitcoin-core-startos#ec462fb2e463ab9f0fe924339a788d51b4d50ae5"
-  },
-  "devDependencies": {
-    "@types/node": "^22.17.1",
-    "@vercel/ncc": "^0.38.3",
-    "prettier": "^3.6.2",
-    "typescript": "^6.0.3"
-  },
-  "prettier": {
-    "trailingComma": "all",
-    "tabWidth": 2,
-    "semi": false,
-    "singleQuote": true
+    "@start9labs/start-sdk": "4.1.0",
+    "bitcoin-core-startos": "github:Start9Labs/bitcoin-core-startos#a065ed0e2fa0d4fe0236658b3b6bd42d3be11bf9"
   },
   "overrides": {
-    "@start9labs/start-sdk": "$@start9labs/start-sdk"
+    "@start9labs/start-sdk": "$@start9labs/start-sdk",
+    "fast-xml-parser": "^5.12.1"
   }
 }
