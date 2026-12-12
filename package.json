@@ -4,7 +4,7 @@
     "test": "node --experimental-strip-types --no-warnings --test test/*.test.ts"
   },
   "dependencies": {
-    "@start9labs/start-sdk": "4.1.0",
+    "@start9labs/start-sdk": "5.0.0",
     "bitcoin-core-startos": "github:Start9Labs/bitcoin-core-startos#a065ed0e2fa0d4fe0236658b3b6bd42d3be11bf9"
   },
   "overrides": {
